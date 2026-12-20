@@ -14,6 +14,7 @@ export const LANGS = {
     t: {
       madeWith: "Made with ❤️ by",
       allApps: "All apps",
+      privacyLink: "Privacy",
       github: "Source code on GitHub", settings: "Settings", appearance: "Appearance", system: "System", light: "Light", dark: "Dark",
       tagline: "Three words, shuffled like cards. Pull them apart.",
       howToPlay: "How to play", statistics: "Statistics", language: "Language", close: "Close",
@@ -69,6 +70,7 @@ export const LANGS = {
     t: {
       madeWith: "Fait avec ❤️ par",
       allApps: "Toutes les applis",
+      privacyLink: "Confidentialité",
       github: "Code source sur GitHub", settings: "Réglages", appearance: "Apparence", system: "Système", light: "Clair", dark: "Sombre",
       tagline: "Trois mots, mélangés comme des cartes. Séparez-les.",
       howToPlay: "Comment jouer", statistics: "Statistiques", language: "Langue", close: "Fermer",
