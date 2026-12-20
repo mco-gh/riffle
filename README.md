@@ -1,6 +1,6 @@
 # Riffle
 
-A daily word game in English and French. Three words were riffled together like a deck of cards, so each
+A daily word game in English, French, Spanish and German. Three words were riffled together like a deck of cards, so each
 word's letters are still in order but interleaved with the others:
 
     G R S E A D T L O L U B O P L Y E E   =   GREATLY + SLOPE + DOUBLE
@@ -12,15 +12,23 @@ colour barcode showing which word each letter went into, without spoiling the le
 
 ## Languages
 
-English (the default) and French, picked from the EN/FR menu in the header. The choice
-sets the puzzle words, the accepted guesses and the interface text, and is remembered.
-Each language has its own daily puzzle, progress and stats. In French, accents are
-ignored (É, È and Ê are all E; Œ is OE), as in French Scrabble.
+English, French, Spanish and German, picked under Language in Settings. On a first visit
+Riffle uses the browser's language if it has it, else English. The choice sets the puzzle
+words, the accepted guesses and the interface text, and is remembered. Each language has
+its own daily puzzle, progress and stats. Accents are ignored (É, È and Ê are all E; Œ is
+OE), as in French Scrabble; so are the Spanish tilde (Ñ is N) and German umlauts (Ä is A),
+and ß is SS.
 
 | | Accepted guesses | Secret words |
 |---|---|---|
 | English | ENABLE word list (public domain), 172,727 words | NGSL 1.2 lemmas, 5-7 letters (1,332) |
 | French | npm `an-array-of-french-words` 2.0.0 (MIT, derived from the Letterpress word list), 318,800 words | Éduscol frequency list, 5-7 letters (744) |
+| Spanish | npm `an-array-of-spanish-words` 2.0.0 (MIT, derived from the Letterpress word list), 634,956 words | RAE CORPES XXI frequency list (CC BY-SA 4.0), 5-7 letters (1,011) |
+| German | npm `all-the-german-words` 1.1.0 (MIT, from the German Wiktionary and the Letterpress word list), 591,154 words of up to 12 letters | DeReWo frequency list (© IDS Mannheim, CC BY-NC 3.0), 5-7 letters (894) |
+
+German makes compound words without end, so its accepted guesses stop at 12 letters: the
+full list is three times bigger. Because the German secret words come from a CC BY-NC list,
+like the German cards in Words, they must not be used commercially.
 
 To add a language: add its sources under `build/<lang>/`, a `build("<lang>", ...)` line
 in `build/build.py`, and an entry in `i18n.js`.
@@ -34,10 +42,10 @@ in `build/build.py`, and an entry in `i18n.js`.
     build/build.py                  regenerates data/ from build/<lang>/ and ../words/data/<lang>
 
 Daily puzzles are generated in the browser from a seed (`riffle-daily-<n>` in English,
-`riffle-daily-fr-<n>` in French), where #1 is 16 Nov 2026 local time. The generator
+`riffle-daily-fr-<n>` in French, and so on), where #1 is 16 Nov 2026 local time. The generator
 picks three distinct words totalling 15-18 letters and interleaves them so no word
 shows more than 2 letters in a row and no hidden word appears as a plain substring.
-Progress and stats live in localStorage (French keys are prefixed `fr:`).
+Progress and stats live in localStorage (other languages' keys are prefixed `fr:`, `es:`, `de:`).
 
 ## Run locally
 

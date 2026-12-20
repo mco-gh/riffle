@@ -9,6 +9,8 @@ const PRECACHE = [
   "./data/en/answers.json",
   "./data/en/dict.txt",
   "./data/fr/answers.json",
+  "./data/es/answers.json",
+  "./data/de/answers.json",
   "./i18n.js",
   "./icons/apple-touch-icon.png",
   "./icons/icon-192.png",

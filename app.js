@@ -22,9 +22,10 @@ function dayNumber(d = new Date()) {
   return Math.round((local - EPOCH) / 86400000) + 1;
 }
 
-// Letters only: drop accents and split ligatures (é -> e, œ -> oe). A no-op for English.
+// Letters only: drop accents and umlauts, split ligatures and ß (é -> e, ü -> u, œ -> oe, ß -> ss).
+// A no-op for English.
 function plain(s) {
-  return s.toLowerCase().replace(/œ/g, "oe").replace(/æ/g, "ae").normalize("NFD").replace(/[̀-ͯ]/g, "");
+  return s.toLowerCase().replace(/œ/g, "oe").replace(/æ/g, "ae").replace(/ß/g, "ss").normalize("NFD").replace(/[̀-ͯ]/g, "");
 }
 
 // Pick three words and riffle them so no word shows more than 2 letters in a row.
@@ -74,7 +75,9 @@ async function loadLang(code) {
 }
 
 // ---------- state ----------
-let lang = LANGS[store.get("lang", "en")] ? store.get("lang", "en") : "en";
+// On a first visit, the browser's language if Riffle has it, else English.
+const guess = (navigator.languages ?? []).map((tag) => tag.toLowerCase().split("-")[0]).find((code) => LANGS[code]) ?? "en";
+let lang = LANGS[store.get("lang", guess)] ? store.get("lang", guess) : "en";
 let L = LANGS[lang], T = L.t;
 let mode = "daily";          // "daily" | "practice"
 let day = dayNumber();
@@ -367,8 +370,8 @@ document.addEventListener("keydown", (e) => {
   else if (e.key === "Backspace") { e.preventDefault(); backspace(); }
   else if (e.key === "Escape") clearSel();
   else if (/^\p{L}$/u.test(e.key)) {
-    const ch = plain(e.key);                       // é typed on a French keyboard counts as e
-    if (/^[a-z]$/.test(ch)) typeLetter(ch);
+    const ch = plain(e.key);                       // é typed on a French keyboard counts as e, ß as ss
+    if (/^[a-z]+$/.test(ch)) for (const one of ch) typeLetter(one);
   }
 });
 
