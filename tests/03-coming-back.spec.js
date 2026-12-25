@@ -35,7 +35,7 @@ test('practice puzzles leave the daily one and its statistics alone', async ({ p
   const strip = (await letters(page).allInnerTexts()).join('');
   await page.reload();
   await button(page, 'Practice').click(); // the unfinished one is still there
-  expect((await letters(page).allInnerTexts()).join('')).toBe(strip);
+  await expect.poll(async () => (await letters(page).allInnerTexts()).join('')).toBe(strip);
   await button(page, 'Back to daily').click();
   await expect(button(page, 'Put back contain')).toBeVisible();
 });

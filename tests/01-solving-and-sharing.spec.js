@@ -25,7 +25,7 @@ test('a new player reads the rules, solves the puzzle and shares it', async ({ p
   await button(page, 'Share').click();
   await expect(page.getByText('Copied to clipboard')).toBeVisible();
   // One square per letter, in the color of the word that used it. No spoilers.
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(
     'Riffle #5 · 3 words (par 3)\n🟥🟦🟦🟥🟦🟦🟨🟨🟦🟨🟨🟥🟥🟦🟨🟥🟦\nmco.dev/riffle',
   );
 });
