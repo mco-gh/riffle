@@ -49,7 +49,7 @@ Progress and stats live in localStorage (other languages' keys are prefixed `fr:
 
 ## Run locally
 
-    python3 -m http.server 4174 --directory /path/to/mco.dev/static
+    python3 -m http.server 4174 --directory /path/to/mco.dev/apps
 
 Then open http://localhost:4174/riffle/.
 
